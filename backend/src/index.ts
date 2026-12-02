@@ -20,7 +20,7 @@ const transporter = nodemailer.createTransport({
 const app = new Elysia()
   .use(
     cors({
-      origin: "http://localhost:3000",
+      origin: process.env.FRONTEND_ORIGIN || "http://localhost:3000",
       methods: ["GET", "POST"],
       allowedHeaders: ["Content-Type"],
     })
@@ -69,6 +69,9 @@ ${body.message}
       }),
     }
   )
-  .listen({ hostname: "0.0.0.0", port: 3001 });
+  .listen({
+  hostname: "0.0.0.0",
+  port: Number(process.env.PORT) || 3001,
+});
 
 console.log(`Nexora API running at http://localhost:${app.server?.port}`);
